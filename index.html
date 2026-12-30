@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espetáculo Sangrento</title>
+<meta name="description" content="Jogo de terror em primeira pessoa para Windows, em breve no Android. Fuja do circo antes que o palhaço ache você.">
+<meta name="theme-color" content="#101d33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#101d33;--lona:#c4141c;--creme:#fff0cf;--lampada:#ffc247;--lado:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--noite);color:var(--creme);font:500 1.125rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;width:100%;height:auto}
+.par{display:flex;flex-wrap:wrap;gap:.8rem}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 1.7rem;border:0;border-radius:10px;font:inherit;font-weight:800;font-size:1.125rem;text-decoration:none;cursor:pointer;background:var(--lampada);color:#2a0a05;transition:background .15s}
+.b:hover{background:#fff}
+.b.linha{background:none;color:var(--creme);box-shadow:inset 0 0 0 2.5px currentColor}
+.b.linha:hover{background:var(--creme);color:var(--lona)}
+:focus-visible{outline:3px solid var(--lampada);outline-offset:4px}
+
+.capa{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:3rem var(--lado);overflow:hidden}
+.capa img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:68% 50%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,29,51,.88) 8%,rgba(16,29,51,.5) 36%,transparent 58%)}
+.capa div.t{position:relative;z-index:1;max-width:36rem}
+h1{font-size:clamp(3.3rem,7.4vw,7rem);line-height:.92}
+.capa p{font-size:1.35rem;line-height:1.4;max-width:25rem;margin:1.4rem 0 1.9rem}
+
+.capa .noite{opacity:0}
+.sem-luz .capa .noite{opacity:1}
+.chave{position:absolute;z-index:1;right:var(--lado);bottom:2rem;display:flex;align-items:center;gap:.8rem;border:0;border-radius:10px;background:rgba(16,29,51,.88);color:var(--creme);font:inherit;font-weight:800;font-size:1rem;padding:.7rem 1rem;min-height:52px;cursor:pointer}
+.chave i{width:3.1rem;height:1.7rem;border-radius:1rem;background:var(--lampada);position:relative}
+.chave i::after{content:"";position:absolute;top:.2rem;left:1.6rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#2a0a05}
+.sem-luz .chave i{background:#56627a}.sem-luz .chave i::after{left:.2rem;background:var(--creme)}
+.capa .logo-android{font-size:1rem;margin:1rem 0 0}
+
+.jogo{background:var(--creme);color:#3a0d0a;padding:clamp(3.5rem,8vw,7rem) var(--lado);display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2.5rem,5vw,5rem) clamp(1.5rem,3.5vw,3.5rem);align-items:end}
+.jogo h2{color:var(--lona);font-size:clamp(2.6rem,5.6vw,5rem);align-self:center}
+.jogo figure img{aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.jogo figure.w img{aspect-ratio:16/9}
+.jogo h3{font-size:1.7rem;color:var(--lona);margin:1.1rem 0 .4rem}
+.jogo figcaption p{max-width:30rem}
+
+.ele{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(1.5rem,3.5vw,3.5rem);padding-right:var(--lado)}
+.ele img{height:100%;min-height:min(50vw,760px);object-fit:cover;object-position:36% 40%}
+.ele div{max-width:27rem;padding:3rem 0}
+.ele p{margin-top:1.1rem}
+h2{font-size:clamp(2.6rem,5.6vw,5rem)}
+
+.modos{background:var(--lona);padding:clamp(3.5rem,8vw,7rem) var(--lado)}
+.modos dl{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem clamp(1.25rem,2.5vw,2.5rem);margin-top:2.5rem}
+.modos dt{font-weight:800;font-size:1.7rem;letter-spacing:-.03em;color:var(--lampada);margin-bottom:.4rem}
+.modos dd{margin:0}
+
+.onde{background:var(--lampada);color:#3a0d0a;padding:clamp(3.5rem,8vw,7rem) var(--lado);display:grid;grid-template-columns:1fr 1fr;gap:2.2rem clamp(1.5rem,3.5vw,3.5rem)}
+.onde h2,.onde table,.nota{grid-column:1/-1}
+.onde h3{font-size:1.7rem;margin-bottom:.4rem}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:800;font-size:1.7rem;letter-spacing:-.03em;margin-bottom:.6rem}
+th,table td{padding:.8rem 1rem .8rem 0;border-bottom:2px solid rgba(58,13,10,.25);font-weight:500;vertical-align:top}
+th{font-weight:800}
+
+.baixar{background:var(--noite);padding:clamp(3.5rem,8vw,7rem) var(--lado);display:grid;grid-template-columns:1.35fr 1fr;gap:3rem clamp(1.5rem,3.5vw,3.5rem)}
+.baixar h2{font-size:clamp(2.6rem,5.6vw,5rem)}
+.baixar h3{font-size:1.7rem}
+.baixar p{margin:1rem 0 1.6rem;max-width:27rem}
+.baixar>div:last-child{align-self:end}
+.fim img{height:clamp(240px,48vw,640px);object-fit:cover;object-position:50% 78%}
+footer{padding:1.5rem var(--lado);font-size:1rem}
+
+dialog{margin:auto;border:0;border-radius:10px;background:var(--creme);color:#3a0d0a;padding:2rem;width:min(26rem,calc(100vw - 2.5rem))}
+dialog::backdrop{background:rgba(16,29,51,.8)}
+dialog h3{font-size:1.9rem;color:var(--lona);margin-bottom:.7rem}
+dialog code{display:block;margin-top:1rem;padding:.8rem;background:#fff;overflow-wrap:anywhere;font-size:1rem}
+dialog .par{margin-top:1.4rem}
+dialog .b.linha{color:var(--lona)}
+[hidden]{display:none!important}
+
+@media(max-width:760px){
+ .capa{align-items:flex-end;padding-bottom:2rem}
+ .capa img{object-position:66% 50%;height:64%}
+ .capa::after{background:linear-gradient(transparent 36%,var(--noite) 62%)}
+ .capa p{font-size:1.15rem;margin:.9rem 0 1.3rem}
+ .jogo,.baixar{grid-template-columns:1fr}
+ .jogo h2{order:-1}
+ .chave{top:1rem;bottom:auto;right:1.25rem}
+ .capa .logo-android{margin:.9rem 0 0}
+ .ele{grid-template-columns:1fr;padding:0;gap:0}
+ .ele img{min-height:0;height:26rem}
+ .ele div{padding:2rem var(--lado) 3.5rem}
+ .modos dl{grid-template-columns:1fr 1fr}
+ .onde{gap:1.8rem 1.25rem}
+ table{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<header class="capa">
+ <img src="fotos/palhaco.webp" alt="O palhaço Risadinha com um martelo gigante na frente do carrossel aceso" width="2560" height="1440">
+ <img class="noite" src="fotos/apagado.webp" alt="" width="2560" height="1440">
+ <div class="t">
+  <h1>Espetáculo Sangrento</h1>
+  <p>Jogo de terror em primeira pessoa. Fuja do circo antes que ele ache você.</p>
+  <div class="par"><button class="b" data-baixar>Baixar o jogo</button><button class="b linha" data-apoiar>Apoiar o criador</button></div>
+  <p class="logo-android">Para Windows e Android.</p>
+ </div>
+ <button class="chave" id="chave" role="switch" aria-checked="true"><i></i><span>Luz do parque</span></button>
+</header>
+
+<main>
+<section class="jogo">
+ <figure class="w"><img src="fotos/carrossel.webp" alt="Carrossel aceso à noite" loading="lazy" width="1800" height="1013"><figcaption><h3>Ele escuta tudo</h3><p>Correr faz barulho. Jogue uma garrafa longe e ele vai atrás dela.</p></figcaption></figure>
+ <h2>O parque ainda está aceso</h2>
+ <figure class="w"><img src="fotos/capa.webp" alt="O parque visto do alto" loading="lazy" width="2560" height="1440"><figcaption><h3>Três rotas de fuga</h3><p>São cinco versões do parque, e os itens mudam de lugar em cada uma.</p></figcaption></figure>
+ <figure><img src="fotos/roda.webp" alt="Roda-gigante iluminada" loading="lazy" width="1800" height="1013"><figcaption><h3>Sozinho ou em grupo</h3><p>Chame até quatro amigos na mesma rede. Para sair, um precisa do outro.</p></figcaption></figure>
+ <figure class="w"><img src="fotos/picadeiro.webp" alt="Picadeiro dentro da lona, com refletores acesos" loading="lazy" width="1800" height="1013"><figcaption><h3>Enigmas no picadeiro</h3><p>Aponte os refletores, toque o órgão e descubra o que o circo esconde.</p></figcaption></figure>
+ <figure><img src="fotos/bate.webp" alt="Pista de bate-bate iluminada" loading="lazy" width="1800" height="1013"><figcaption><h3>Tudo tem uso</h3><p>Até o carrinho de bate-bate guarda uma peça que você vai precisar.</p></figcaption></figure>
+</section>
+
+<section class="ele">
+ <img src="fotos/perto.webp" alt="Risadinha de perto, com cabelo verde e nariz vermelho" loading="lazy" width="2560" height="1440">
+ <div><h2>Este é o Risadinha</h2><p>Ele ronda o parque com um martelo, segue barulhos e corre quando vê você.</p><p>Espalha caixinhas de surpresa pelo caminho. Algumas só tocam. Outras dão um susto de verdade.</p><p>Entre num baú ou numa cabine e fique quieto. Se ele não viu você entrar, há chance.</p></div>
+</section>
+
+<section class="modos">
+ <h2>Escolha seu medo</h2>
+ <dl><div><dt>Fácil</dt><dd>Para conhecer o parque. As caixinhas não assustam.</dd></div><div><dt>Normal</dt><dd>Ele procura mais, e de vez em quando uma caixinha pega você.</dd></div><div><dt>Difícil</dt><dd>Ele nota você mais rápido e lembra para onde você foi.</dd></div><div><dt>Pesadelo</dt><dd>Mais caixinhas, mais sustos. Ele quase não perde você de vista.</dd></div></dl>
+</section>
+
+<section class="onde">
+ <h2>Onde jogar</h2>
+ <div class="plat"><h3>Windows</h3><p>Em português, num arquivo só, sem instalação.</p></div>
+ <div class="plat"><h3>Android</h3><p>Um arquivo de 75 MB. Baixe, toque nele e confirme a instalação.</p></div>
+ <table>
+  <caption>Requisitos no PC</caption>
+  <thead><tr><td></td><th scope="col">Mínimo</th><th scope="col">Recomendado</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">Sistema</th><td>Windows 10, 64 bits</td><td>Windows 11, 64 bits</td></tr>
+   <tr><th scope="row">Processador</th><td>4 núcleos</td><td>Ryzen 5 5600 ou similar</td></tr>
+   <tr><th scope="row">Memória</th><td>8 GB</td><td>16 GB</td></tr>
+   <tr><th scope="row">Placa de vídeo</th><td>GTX 750 Ti de 2 GB ou similar, no Modo leve</td><td>RTX 2060 ou melhor</td></tr>
+   <tr><th scope="row">Espaço</th><td>500 MB</td><td>500 MB</td></tr>
+  </tbody>
+ </table>
+ <p class="nota">Seu PC é simples? Ligue o Modo leve nas opções. Requisitos mínimos estimados.</p>
+</section>
+
+<section class="baixar" id="baixar">
+ <div><h2>Entre se tiver coragem</h2><p>São 375 MB no Windows e 75 MB no Android. <span id="versao"></span></p><div class="par"><button class="b" data-baixar>Baixar para Windows</button><button class="b linha" data-android>Baixar para Android</button></div></div>
+ <div><h3>Gostou do susto?</h3><p>O jogo é feito por brasileiros. Seu apoio ajuda a continuar criando.</p><button class="b linha" data-apoiar>Apoiar o criador</button></div>
+</section>
+</main>
+<footer>Espetáculo Sangrento. Contém sustos, sangue e luzes piscando.</footer>
+
+<dialog id="janela" aria-labelledby="jT"><h3 id="jT"></h3><p id="jP"></p><code id="jC" hidden></code><div class="par"><button class="b" id="jCopia" hidden>Copiar chave</button><button class="b linha" id="jFecha">Fechar</button></div></dialog>
+
+<script>
+/* TROQUE AQUI: cole os endereços entre as aspas. Em apoio, use "apoiar" (um link) ou "pix" (a sua chave). */
+/* o nome da conta sai do endereço da própria página: se a conta mudar de nome, os botões continuam certos */
+const CONTA = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "AndreChuina", BAIXA = "https://github.com/" + CONTA + "/espetaculo-sangrento/releases/latest/download/";
+const LINKS = { baixar: BAIXA + "Espetaculo-Sangrento.exe", android: BAIXA + "Espetaculo-Sangrento.apk", apoiar: "", pix: "" };
+
+const $ = id => document.getElementById(id), jan = $("janela");
+function avisa(t, p, chave) { $("jT").textContent = t; $("jP").textContent = p; $("jC").hidden = $("jCopia").hidden = !chave; $("jC").textContent = chave || ""; $("jCopia").textContent = "Copiar chave"; jan.showModal(); }
+function liga(nome, url, aviso) {
+  document.querySelectorAll("[data-" + nome + "]").forEach(b => {
+    if (!url) { b.onclick = aviso; return; }
+    const a = document.createElement("a"); a.className = b.className; a.href = url; a.textContent = b.textContent; if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } b.replaceWith(a);
+  });
+}
+liga("baixar", LINKS.baixar, () => avisa("Falta pouco", "O download será liberado no dia do lançamento."));
+liga("android", LINKS.android, () => avisa("Falta pouco", "O download para celular ainda não foi liberado."));
+fetch("versao.json").then(r => r.json()).then(v => { $("versao").textContent = "Versão " + v.versao + "."; }).catch(() => {});
+liga("apoiar", LINKS.apoiar, () => LINKS.pix ? avisa("Apoie com Pix", "Copie a chave e cole no aplicativo do seu banco. Qualquer valor ajuda.", LINKS.pix) : avisa("Obrigado!", "O apoio ao criador abre junto com o lançamento."));
+$("jCopia").onclick = async () => { try { await navigator.clipboard.writeText($("jC").textContent); $("jCopia").textContent = "Chave copiada"; } catch { getSelection().selectAllChildren($("jC")); $("jCopia").textContent = "Selecionada, copie"; } };
+$("chave").onclick = e => { const apagou = document.body.classList.toggle("sem-luz"); e.currentTarget.setAttribute("aria-checked", !apagou); };
+$("jFecha").onclick = () => jan.close();
+jan.onclick = e => { if (e.target === jan) jan.close(); };
+</script>
+</body>
+</html>
