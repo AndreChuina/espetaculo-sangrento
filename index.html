@@ -133,7 +133,7 @@ dialog .b.linha{color:var(--lona)}
 
 <section class="onde">
  <h2>Onde jogar</h2>
- <div class="plat"><h3>Windows</h3><p>Em português, num arquivo só, sem instalação.</p></div>
+ <div class="plat"><h3>Windows</h3><p>Em português, sem instalação. Baixe o .zip, tire tudo para uma pasta e abra o jogo.</p></div>
  <div class="plat"><h3>Android</h3><p>Um arquivo de 75 MB. Baixe, toque nele e confirme a instalação.</p></div>
  <table>
   <caption>Requisitos no PC</caption>
@@ -150,7 +150,7 @@ dialog .b.linha{color:var(--lona)}
 </section>
 
 <section class="baixar" id="baixar">
- <div><h2>Entre se tiver coragem</h2><p>São 375 MB no Windows e 75 MB no Android. <span id="versao"></span></p><div class="par"><button class="b" data-baixar>Baixar para Windows</button><button class="b linha" data-android>Baixar para Android</button></div></div>
+ <div><h2>Entre se tiver coragem</h2><p>São 250 MB no Windows e 78 MB no Android. <span id="versao"></span></p><div class="par"><button class="b" data-baixar>Baixar para Windows</button><button class="b linha" data-android>Baixar para Android</button></div></div>
  <div><h3>Gostou do susto?</h3><p>O jogo é feito por brasileiros. Seu apoio ajuda a continuar criando.</p><button class="b linha" data-apoiar>Apoiar o criador</button></div>
 </section>
 </main>
@@ -162,7 +162,7 @@ dialog .b.linha{color:var(--lona)}
 /* TROQUE AQUI: cole os endereços entre as aspas. Em apoio, use "apoiar" (um link) ou "pix" (a sua chave). */
 /* o nome da conta sai do endereço da própria página: se a conta mudar de nome, os botões continuam certos */
 const CONTA = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "AndreChuina", BAIXA = "https://github.com/" + CONTA + "/espetaculo-sangrento/releases/latest/download/";
-const LINKS = { baixar: BAIXA + "Espetaculo-Sangrento.exe", android: BAIXA + "Espetaculo-Sangrento.apk", apoiar: "", pix: "" };
+const LINKS = { baixar: BAIXA + "Espetaculo-Sangrento.zip", android: BAIXA + "Espetaculo-Sangrento.apk", apoiar: "", pix: "" };
 
 const $ = id => document.getElementById(id), jan = $("janela");
 function avisa(t, p, chave) { $("jT").textContent = t; $("jP").textContent = p; $("jC").hidden = $("jCopia").hidden = !chave; $("jC").textContent = chave || ""; $("jCopia").textContent = "Copiar chave"; jan.showModal(); }
